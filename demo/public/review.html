@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Review 2026 · Mara Keller</title>
+    <style>
+      @page { size: A4; margin: 0; }
+      * { box-sizing: border-box; }
+      html, body { margin: 0; background: #d7d0c4; color: #17211c; }
+      body { font: 13.5px/1.5 "Iowan Old Style", Palatino, Georgia, serif; }
+      .sheet {
+        width: 210mm;
+        height: 297mm;
+        overflow: hidden;
+        break-after: page;
+        background: #f4f7f2;
+        padding: 16mm;
+        position: relative;
+      }
+      .sheet:last-child { break-after: auto; }
+      .kicker { font: 11px/1 "Avenir Next", sans-serif; letter-spacing: 0.18em; text-transform: uppercase; color: #3d6b4f; margin: 0 0 4mm; }
+      h1 { font-size: 34px; letter-spacing: -0.045em; font-weight: 500; margin: 0 0 2mm; }
+      .who { margin: 0 0 8mm; color: #3c4a42; }
+      .scores { display: grid; grid-template-columns: 1.4fr 0.6fr; gap: 3mm 8mm; align-items: center; }
+      .scores b { font: 12px/1.3 "Avenir Next", sans-serif; font-weight: 600; }
+      .bar { height: 7px; border-radius: 99px; background: #d7e2d8; overflow: hidden; }
+      .bar span { display: block; height: 100%; background: linear-gradient(90deg, #1f6b45, #8fbf6a); }
+      .mark { font: 13px/1 "Avenir Next", sans-serif; text-align: right; }
+      blockquote { margin: 10mm 0 0; padding: 6mm 7mm; background: #e7f0e4; border-left: 3px solid #1f6b45; }
+      canvas { width: 160mm; height: 42mm; margin-top: 8mm; background: white; border: 1px solid #d5e0d4; }
+      .foot { position: absolute; left: 16mm; right: 16mm; bottom: 10mm; font: 10px/1.3 "Avenir Next", sans-serif; letter-spacing: 0.14em; text-transform: uppercase; color: #66756c; display: flex; justify-content: space-between; }
+      .sign { margin-top: 16mm; display: flex; justify-content: space-between; }
+      .sign div { width: 70mm; border-top: 1px solid #17211c; padding-top: 2mm; font: 11px/1.3 "Avenir Next", sans-serif; }
+    </style>
+  </head>
+  <body>
+    <article class="sheet">
+      <p class="kicker">Annual calibration · 2026</p>
+      <h1>Exceeds the ridge brief.</h1>
+      <p class="who">Mara Keller · Guide, Argentière desk · Reviewer: Northwind Atelier</p>
+      <div class="scores" id="scores"></div>
+      <blockquote>
+        Holds a dispatch window without raising her voice. The Chamonix traverse on 14 October
+        was the cleanest log of the season: clients named, weather called, turnaround kept.
+      </blockquote>
+      <canvas id="spark" width="900" height="220"></canvas>
+      <p class="foot"><span>Page 1</span><span>Confidential</span></p>
+    </article>
+    <article class="sheet">
+      <p class="kicker">Calibration notes</p>
+      <h1>Next season.</h1>
+      <p>
+        Keep the dawn starts. Hand the radio log to the Part-Dieu office the same night,
+        not the next week. One development ask: write the route note so a new guide can
+        run it without calling her. That is the whole gap between Exceeds and the next mark.
+      </p>
+      <p>
+        Compensation recommendation: hold the guide rate, add the winter standby stipend,
+        and book the instrument course in January. No performance plan. No written warning.
+      </p>
+      <div class="sign">
+        <div>Mara Keller<br />Signed 27 Nov 2026</div>
+        <div>Northwind Atelier<br />Calibration closed</div>
+      </div>
+      <p class="foot"><span>Page 2</span><span>Mara Keller · 2026</span></p>
+    </article>
+    <script>
+      const scores = [
+        ["Route judgement", 92],
+        ["Client care", 88],
+        ["Weather calls", 95],
+        ["Paperwork", 71],
+        ["Night standby", 84],
+      ];
+      document.querySelector("#scores").innerHTML = scores
+        .map(
+          ([name, value]) =>
+            `<b>${name}</b><span class="mark">${value}</span><div class="bar"><span style="width:${value}%"></span></div><span></span>`,
+        )
+        .join("");
+      const canvas = document.querySelector("#spark");
+      const ctx = canvas.getContext("2d");
+      const points = [40, 42, 38, 55, 48, 62, 58, 70, 66, 74, 69, 81, 77, 88, 84, 91];
+      ctx.fillStyle = "#f4f7f2";
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+      ctx.beginPath();
+      points.forEach((value, index) => {
+        const x = 30 + index * 56;
+        const y = 190 - value * 1.6;
+        if (index === 0) ctx.moveTo(x, y);
+        else ctx.lineTo(x, y);
+      });
+      ctx.strokeStyle = "#1f6b45";
+      ctx.lineWidth = 3;
+      ctx.stroke();
+      window.__TRUE2PDF_READY__ = true;
+    </script>
+  </body>
+</html>

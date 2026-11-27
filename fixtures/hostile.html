@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>hostile</title>
+    <style>
+      @page { size: A4; margin: 0; }
+      body { font: 14px/1.4 Georgia, serif; margin: 18mm; }
+    </style>
+  </head>
+  <body>
+    <h1>Fetched payload</h1>
+    <pre id="payload"></pre>
+    <p>
+      <a href="javascript:alert(1)">javascript link</a>
+      <a href="https://evil.example/phish">https link</a>
+      <a href="file:///etc/passwd">file link</a>
+      <a href="mailto:desk@example.com">mail link</a>
+    </p>
+    <script>
+      document.querySelector("#payload").textContent =
+        "exec(\"rm -rf /\") /Launch /OpenAction /JavaScript app.alert('x')";
+      window.__TRUE2PDF_READY__ = true;
+    </script>
+  </body>
+</html>

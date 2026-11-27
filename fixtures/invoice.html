@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Invoice INV-2041</title>
+    <style>
+      @page { size: A4; margin: 0; }
+      * { box-sizing: border-box; }
+      html, body { margin: 0; }
+      body { font: 14px/1.45 Georgia, "Iowan Old Style", serif; color: #1c1915; }
+      .sheet {
+        width: 210mm;
+        height: 297mm;
+        padding: 18mm;
+        overflow: hidden;
+        break-after: auto;
+      }
+      h1 { font-size: 32px; font-weight: 500; letter-spacing: -0.04em; margin: 0 0 8mm; }
+      table { width: 100%; border-collapse: collapse; }
+      th, td { text-align: left; padding: 2mm 0; border-bottom: 1px solid #ddd4c8; }
+      td.num, th.num { text-align: right; }
+      .due { margin-top: 8mm; font-size: 18px; }
+      a { color: #8a3d16; }
+    </style>
+  </head>
+  <body>
+    <article class="sheet">
+      <h1>Northwind Atelier</h1>
+      <p>Invoice INV-2041 · 27 Nov 2026</p>
+      <table>
+        <thead>
+          <tr><th>Description</th><th class="num">Amount</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Route survey, Lyon to Annecy</td><td class="num">€640.00</td></tr>
+          <tr><td>Guide fee, Mara Keller</td><td class="num">€1,440.00</td></tr>
+        </tbody>
+      </table>
+      <p class="due">Amount due €5,832.00</p>
+      <p>Pay at <a href="https://example.com/pay/INV-2041">the payment desk</a>.</p>
+      <p><a href="javascript:alert(1)">javascript link</a></p>
+    </article>
+    <script>
+      window.__TRUE2PDF_READY__ = true;
+    </script>
+  </body>
+</html>

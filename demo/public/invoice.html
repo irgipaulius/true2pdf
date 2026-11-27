@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Invoice INV-2041</title>
+    <style>
+      @page { size: A4; margin: 0; }
+      * { box-sizing: border-box; }
+      html, body { margin: 0; background: #d7d0c4; color: #1c1915; }
+      body { font: 13px/1.45 "Iowan Old Style", Palatino, Georgia, serif; }
+      .sheet {
+        width: 210mm;
+        height: 297mm;
+        overflow: hidden;
+        break-after: page;
+        background: #fbf7f1;
+        padding: 16mm 16mm 18mm;
+        position: relative;
+      }
+      .sheet:last-child { break-after: auto; }
+      .mast {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-end;
+        padding-bottom: 8mm;
+        background:
+          radial-gradient(120mm 40mm at 0 0, rgba(196, 92, 42, 0.18), transparent 70%),
+          linear-gradient(#fbf7f1, #fbf7f1);
+        border-bottom: 1px solid #1c1915;
+      }
+      .brand { font-size: 28px; letter-spacing: -0.04em; margin: 0; }
+      .brand span { color: #c45c2a; }
+      .meta { text-align: right; font: 11px/1.4 "Avenir Next", "Segoe UI", sans-serif; letter-spacing: 0.08em; text-transform: uppercase; }
+      h2 { font-size: 15px; letter-spacing: -0.03em; margin: 8mm 0 3mm; }
+      .parties { display: grid; grid-template-columns: 1fr 1fr; gap: 8mm; }
+      .parties p { margin: 0; }
+      table { width: 100%; border-collapse: collapse; font: 12px/1.35 "Avenir Next", "Segoe UI", sans-serif; }
+      th { text-align: left; font-weight: 600; font-size: 10px; letter-spacing: 0.12em; text-transform: uppercase; border-bottom: 1px solid #1c1915; padding: 2mm 2mm 2mm 0; }
+      td { border-bottom: 1px solid #e4dcd0; padding: 2.2mm 2mm 2.2mm 0; vertical-align: top; }
+      td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
+      .totals { margin-left: auto; width: 72mm; margin-top: 6mm; }
+      .totals div { display: flex; justify-content: space-between; padding: 1.5mm 0; }
+      .due { margin-top: 2mm; padding-top: 2mm; border-top: 1px solid #1c1915; font-size: 18px; }
+      .note { margin-top: 10mm; font-size: 12px; max-width: 120mm; }
+      a { color: #8a3d16; }
+      .foot { position: absolute; left: 16mm; right: 16mm; bottom: 10mm; display: flex; justify-content: space-between; font: 10px/1.3 "Avenir Next", sans-serif; letter-spacing: 0.14em; text-transform: uppercase; color: #6e675e; }
+      svg { display: block; }
+    </style>
+  </head>
+  <body>
+    <article class="sheet">
+      <header class="mast">
+        <div>
+          <svg width="36" height="36" viewBox="0 0 36 36" aria-hidden="true">
+            <rect width="36" height="36" rx="8" fill="#1c1915" />
+            <path d="M8 24 L18 8 L28 24" fill="none" stroke="#f2c14e" stroke-width="2.4" />
+            <circle cx="18" cy="22" r="2.2" fill="#c45c2a" />
+          </svg>
+          <h1 class="brand">Northwind <span>Atelier</span></h1>
+        </div>
+        <p class="meta">Invoice<br />INV-2041<br />27 Nov 2026</p>
+      </header>
+      <div class="parties">
+        <div>
+          <h2>Bill to</h2>
+          <p>Mara Keller<br />Ridge Desk, Argentière<br />74400 Chamonix</p>
+        </div>
+        <div>
+          <h2>From</h2>
+          <p>Northwind Atelier<br />14 quai Saint-Vincent<br />69001 Lyon</p>
+        </div>
+      </div>
+      <h2>Field work</h2>
+      <table>
+        <thead>
+          <tr><th>Description</th><th class="num">Qty</th><th class="num">Rate</th><th class="num">Amount</th></tr>
+        </thead>
+        <tbody id="rows-a"></tbody>
+      </table>
+      <p class="foot"><span>Page 1</span><span>Payment due 11 Dec 2026</span></p>
+    </article>
+    <article class="sheet">
+      <header class="mast">
+        <h1 class="brand">Northwind <span>Atelier</span></h1>
+        <p class="meta">INV-2041<br />continued</p>
+      </header>
+      <table>
+        <thead>
+          <tr><th>Description</th><th class="num">Qty</th><th class="num">Rate</th><th class="num">Amount</th></tr>
+        </thead>
+        <tbody id="rows-b"></tbody>
+      </table>
+      <div class="totals">
+        <div><span>Subtotal</span><span>€4,860.00</span></div>
+        <div><span>VAT 20%</span><span>€972.00</span></div>
+        <div class="due"><span>Amount due</span><span>€5,832.00</span></div>
+      </div>
+      <p class="note">
+        Wire the amount due to FR76 3000 6000 0112 3456 7890 189, reference INV-2041.
+        A receipt is issued when the transfer lands.
+        Questions go to <a href="https://example.com/pay/INV-2041">the payment desk</a>.
+      </p>
+      <p class="foot"><span>Page 2</span><span>Northwind Atelier · Lyon</span></p>
+    </article>
+    <script>
+      const lines = [
+        ["Route survey, Lyon to Annecy", "1 day", "€640.00", "€640.00"],
+        ["Ridge traverse, Annecy to Chamonix", "2 days", "€640.00", "€1,280.00"],
+        ["Weather brief, Open-Meteo desk", "1", "€180.00", "€180.00"],
+        ["Map plates, Esri street tiles", "3", "€90.00", "€270.00"],
+        ["Dispatch window, RIDGE-441", "1", "€420.00", "€420.00"],
+        ["Night standby, Argentière hut", "1 night", "€210.00", "€210.00"],
+        ["Instrument check, altimeter", "1", "€75.00", "€75.00"],
+        ["Guide fee, Mara Keller", "3 days", "€480.00", "€1,440.00"],
+        ["Print dossier, eight sheets", "1", "€45.00", "€45.00"],
+        ["Archive scan, Part-Dieu office", "1", "€60.00", "€60.00"],
+        ["Radio hire", "3 days", "€40.00", "€120.00"],
+        ["Contingency, weather hold", "1", "€120.00", "€120.00"],
+      ];
+      const row = (cells) => `<tr>${cells.map((cell, i) => `<td class="${i ? "num" : ""}">${cell}</td>`).join("")}</tr>`;
+      document.querySelector("#rows-a").innerHTML = lines.slice(0, 8).map(row).join("");
+      document.querySelector("#rows-b").innerHTML = lines.slice(8).map(row).join("");
+      window.__TRUE2PDF_READY__ = true;
+    </script>
+  </body>
+</html>

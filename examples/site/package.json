@@ -1,0 +1,14 @@
+{
+  "name": "true2pdf-site",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "generate": "node generate.mjs",
+    "test": "node --test --test-concurrency=1"
+  },
+  "dependencies": {
+    "@fontsource-variable/fraunces": "^5.2.8",
+    "@fontsource-variable/outfit": "^5.2.8",
+    "true2pdf": "file:../.."
+  }
+}

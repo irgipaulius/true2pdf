@@ -1,0 +1,246 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>true2pdf</title>
+    <style>
+      @font-face {
+        font-family: Fraunces;
+        src: url("/node_modules/@fontsource-variable/fraunces/files/fraunces-latin-wght-normal.woff2") format("woff2");
+        font-weight: 100 900;
+        font-display: block;
+      }
+      @font-face {
+        font-family: Outfit;
+        src: url("/node_modules/@fontsource-variable/outfit/files/outfit-latin-wght-normal.woff2") format("woff2");
+        font-weight: 100 900;
+        font-display: block;
+      }
+      @page { size: A4; margin: 0; }
+      * { box-sizing: border-box; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      html, body { margin: 0; background: #d9d3c7; color: #1a1714; }
+      body { font-family: Fraunces, "Iowan Old Style", Georgia, serif; }
+      .sheet {
+        width: 210mm;
+        height: 297mm;
+        overflow: hidden;
+        break-after: page;
+        background: #f4f0e6;
+        padding: 14mm 16mm 16mm;
+        position: relative;
+      }
+      .sheet:last-child { break-after: auto; }
+      .top, .foot {
+        display: flex;
+        justify-content: space-between;
+        align-items: baseline;
+        font-family: Outfit, "Avenir Next", sans-serif;
+        font-size: 10px;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+      }
+      .top { border-bottom: 1px solid #1a1714; padding-bottom: 3mm; margin-bottom: 8mm; }
+      .foot {
+        position: absolute;
+        left: 16mm;
+        right: 16mm;
+        bottom: 8mm;
+        color: #6a625a;
+      }
+      h1 {
+        font-weight: 560;
+        font-size: 38px;
+        line-height: 0.96;
+        letter-spacing: -0.045em;
+        margin: 0 0 5mm;
+      }
+      h1 em { font-style: italic; font-weight: 500; background: #e2ff57; }
+      .lead { font-size: 16px; line-height: 1.35; max-width: 150mm; margin: 0 0 7mm; }
+      p { margin: 0 0 3mm; }
+      a { color: #1a1714; }
+      .browser { border: 1px solid #1a1714; background: #fffdf8; }
+      .chrome {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        height: 9mm;
+        padding: 0 3mm;
+        border-bottom: 1px solid #1a1714;
+        font-family: Outfit, sans-serif;
+        font-size: 11px;
+      }
+      .dot { width: 7px; height: 7px; border: 1px solid #1a1714; border-radius: 50%; }
+      .url { margin-left: 3mm; color: #6a625a; }
+      .screen { padding: 6mm 7mm 7mm; }
+      .screen h2 { font-size: 22px; letter-spacing: -0.04em; font-weight: 560; margin: 0 0 2mm; }
+      table { width: 100%; border-collapse: collapse; font-family: Outfit, sans-serif; font-size: 12px; }
+      th { text-align: left; font-size: 10px; letter-spacing: 0.12em; text-transform: uppercase; border-bottom: 1px solid #1a1714; padding: 1.5mm 0; }
+      td { border-bottom: 1px solid #e4dccf; padding: 1.8mm 0; }
+      td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
+      .due { display: flex; justify-content: space-between; margin-top: 4mm; font-size: 16px; }
+      h3 { font-family: Outfit, sans-serif; font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; margin: 7mm 0 2mm; }
+      ol { margin: 0; padding: 0; list-style: none; }
+      ol li { display: grid; grid-template-columns: 10mm 1fr; gap: 3mm; margin-bottom: 2.5mm; font-size: 15px; }
+      ol b { font-family: Outfit, sans-serif; font-weight: 600; }
+      pre {
+        margin: 4mm 0 0;
+        padding: 4mm 5mm;
+        background: #fffdf8;
+        border: 1px solid #1a1714;
+        font-family: "SFMono-Regular", ui-monospace, Menlo, monospace;
+        font-size: 11.5px;
+        line-height: 1.45;
+        white-space: pre-wrap;
+      }
+      .note { margin-top: 6mm; max-width: 165mm; font-size: 14px; line-height: 1.4; }
+      .sample { margin-top: 5mm; }
+      .sample h3 { margin: 0 0 1.5mm; }
+      .sample pre { margin: 0; font-size: 11px; }
+      .facts { display: grid; grid-template-columns: 42mm 1fr; gap: 2mm 5mm; font-size: 14px; line-height: 1.35; }
+      .facts b { font-family: Outfit, sans-serif; font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; font-weight: 600; }
+      blockquote {
+        margin: 6mm 0 0;
+        padding: 4mm 5mm;
+        border-left: 3px solid #1a1714;
+        background: #fffdf8;
+        font-family: "SFMono-Regular", ui-monospace, Menlo, monospace;
+        font-size: 13px;
+      }
+      canvas { display: block; width: 100%; height: 18mm; margin-top: 6mm; background: #fffdf8; border: 1px solid #1a1714; }
+      .sheet:last-child h1 { font-size: 32px; margin-bottom: 3mm; }
+      .selfie {
+        display: block;
+        width: 168mm;
+        height: auto;
+        margin: 2mm auto 0;
+        background: #fffdf8;
+        border: 1px solid #1a1714;
+      }
+      .caption { margin-top: 4mm; font-size: 14px; line-height: 1.4; max-width: 165mm; }
+    </style>
+  </head>
+  <body>
+    <article class="sheet" id="cover">
+      <div id="poster">
+      <header class="top"><span>true2pdf</span><span>01</span></header>
+      <h1>The page is the <em>template</em>.</h1>
+      <p class="lead">Write the invoice the way you already write the page. A warm Chrome prints it. The words stay words.</p>
+      <div class="browser">
+        <div class="chrome">
+          <span class="dot"></span><span class="dot"></span><span class="dot"></span>
+          <span class="url">127.0.0.1:3000/invoice/2041</span>
+        </div>
+        <div class="screen">
+          <h2>Northwind Atelier</h2>
+          <p>Invoice INV-2041 · 27 Nov 2026</p>
+          <table>
+            <thead><tr><th>Description</th><th class="num">Amount</th></tr></thead>
+            <tbody>
+              <tr><td>Route survey, Lyon to Annecy</td><td class="num">€640.00</td></tr>
+              <tr><td>Guide fee, Mara Keller</td><td class="num">€1,440.00</td></tr>
+              <tr><td>Dispatch window, RIDGE-441</td><td class="num">€420.00</td></tr>
+            </tbody>
+          </table>
+          <p class="due"><span>Amount due</span><span>€5,832.00</span></p>
+          <p>Pay at <a href="https://example.com/pay/INV-2041">the payment desk</a>. <a href="javascript:alert(1)">This link is removed.</a></p>
+        </div>
+      </div>
+      </div>
+      <footer class="foot"><span>This PDF is the website</span><span>Selectable text</span></footer>
+    </article>
+
+    <article class="sheet">
+      <header class="top"><span>true2pdf</span><span>02 · setup</span></header>
+      <h1>Install the driver. Then the browser.</h1>
+      <ol>
+        <li><b>01</b><span><code>npm install true2pdf</code></span></li>
+        <li><b>02</b><span><code>npx true2pdf install</code> downloads one headless Chrome, about 205 MB, into a cache outside node_modules.</span></li>
+        <li><b>03</b><span>Point it at a URL you already serve.</span></li>
+      </ol>
+      <pre>import { writeFile } from "node:fs/promises";
+import { print } from "true2pdf";
+
+const pdf = await print({
+  url: "http://127.0.0.1:3000/invoice/2041",
+  waitFor: "ready",
+});
+await writeFile("invoice.pdf", pdf);</pre>
+      <p class="note">On the page, set <code>window.__TRUE2PDF_READY__ = true</code> when the data, fonts, and images are actually there. A process that prints all day calls <code>launch()</code> once and reuses the shell. On one Mac, a warm shell printed an invoice in about 80 ms and held about 300 MB.</p>
+      <footer class="foot"><span>npm install true2pdf</span><span>npx true2pdf install</span></footer>
+    </article>
+
+    <article class="sheet">
+      <header class="top"><span>true2pdf</span><span>03 · reuse</span></header>
+      <h1>If a browser can show it, this can print it.</h1>
+      <p class="lead">React, PHP, a static file. The print call does not change.</p>
+      <div class="sample">
+        <h3>React</h3>
+        <pre>export function Invoice({ n }) {
+  return (
+    &lt;article className="sheet"&gt;
+      &lt;h1&gt;Invoice {n}&lt;/h1&gt;
+    &lt;/article&gt;
+  );
+}</pre>
+      </div>
+      <div class="sample">
+        <h3>PHP</h3>
+        <pre>&lt;article class="sheet"&gt;
+  &lt;h1&gt;Invoice &lt;?= $n ?&gt;&lt;/h1&gt;
+&lt;/article&gt;</pre>
+      </div>
+      <div class="sample">
+        <h3>Either way</h3>
+        <pre>await print({
+  url: `${origin}/invoice/${n}`,
+  waitFor: "ready",
+});</pre>
+      </div>
+      <p class="note">Page breaks are CSS. <code>break-after: page</code> on a sheet, and <code>break-after: auto</code> on the last one. Chrome also splits a normal flow of paragraphs by itself. This is not a book engine: footnotes and running heads stay somewhere else.</p>
+      <footer class="foot"><span>Your route is the template</span><span>No custom tags</span></footer>
+    </article>
+
+    <article class="sheet">
+      <header class="top"><span>true2pdf</span><span>04 · output</span></header>
+      <h1>Opening the file does not run it.</h1>
+      <div class="facts">
+        <b>Text</b><span>Stays selectable. You are selecting it.</span>
+        <b>Links</b><span>http, https, and mailto survive as real PDF links. javascript: and file: are removed. The words stay.</span>
+        <b>Canvas</b><span>A 2D canvas paints. A WebGL frame is not a promise.</span>
+        <b>Match</b><span>On an invoice, the headless shell matched full Chrome. Full Chrome is there for a page that is already heavy.</span>
+      </div>
+      <blockquote>exec("rm -rf /")</blockquote>
+      <p class="caption">That line was fetched into the HTML as a string. In this file it is a sentence. There is no JavaScript action and no launch action in the PDF.</p>
+      <canvas id="spark" width="900" height="100"></canvas>
+      <p class="caption">The source and the install notes live at <a href="https://github.com/irgipaulius/true2pdf">github.com/irgipaulius/true2pdf</a>.</p>
+      <footer class="foot"><span>Sandbox stays on</span><span>Links are http, https, mailto</span></footer>
+    </article>
+
+    <article class="sheet">
+      <header class="top"><span>true2pdf</span><span>05 · the picture</span></header>
+      <h1>Page one, photographed.</h1>
+      <img id="selfie" class="selfie" alt="Screenshot of page one, taken by the same Chrome" />
+      <p class="caption">The same Chrome took this picture of the cover after layout, then printed it into the file you are reading. This caption is selectable. The picture is the one raster.</p>
+      <footer class="foot"><span>true2pdf</span><span>Chrome headless shell</span></footer>
+    </article>
+
+    <script>
+      const canvas = document.querySelector("#spark");
+      const ctx = canvas.getContext("2d");
+      ctx.fillStyle = "#fffdf8";
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+      const points = [24, 40, 32, 58, 46, 70, 62, 84, 74, 90];
+      ctx.beginPath();
+      points.forEach((value, index) => {
+        const x = 24 + index * 96;
+        const y = 86 - value;
+        if (index === 0) ctx.moveTo(x, y);
+        else ctx.lineTo(x, y);
+      });
+      ctx.strokeStyle = "#1a1714";
+      ctx.lineWidth = 3;
+      ctx.stroke();
+      window.__TRUE2PDF_READY__ = true;
+    </script>
+  </body>
+</html>
