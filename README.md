@@ -12,21 +12,11 @@ The invoice is [`fixtures/invoice.html`](https://github.com/irgipaulius/true2pdf
 
 Node only. A route or a script prints. The visitor’s browser displays the file that comes back.
 
-| Cover | Map | three.js knot |
+| Fancy CSS! | A map, fetched, then printed! | Text is selectable! |
 |---|---|---|
-| ![Northbound cover](https://github.com/irgipaulius/true2pdf/raw/main/docs/cover.png) | ![Lyon to Chamonix driving map](https://github.com/irgipaulius/true2pdf/raw/main/docs/map.png) | ![Copper three.js knot](https://github.com/irgipaulius/true2pdf/raw/main/docs/knot.png) |
+| ![Cover with a dark gradient, a big headline, and route stats](https://github.com/irgipaulius/true2pdf/raw/main/docs/cover.png) | ![Driving map with the route drawn on fetched tiles](https://github.com/irgipaulius/true2pdf/raw/main/docs/map.png) | ![Copper three.js knot with a caption you can select](https://github.com/irgipaulius/true2pdf/raw/main/docs/knot.png) |
 
-Eight A4 pages from the real React dossier: about 8,000 selectable characters, five real URLs, a live map, and a WebGL knot. [`demo/`](demo/).
-
-| | Template | Selectable text | What you get |
-|---|---|---:|---|
-| **true2pdf** | the page you have | ~8,000 | that page |
-| Puppeteer / Playwright | the same page | the same | the same print |
-| Paged.js | the same page, reflowed | yes | map torn, driving line gone |
-| html2canvas | a second, simpler page | 0 | a JPEG |
-| @react-pdf/renderer | a second document | ~5,000 | flat cover, stitched map, SVG knot |
-
-Paged.js is the one to use for books with footnotes and running heads. A page break here is `break-before: page`.
+A page break is `break-before: page`. For a book with footnotes and running heads, use Paged.js.
 
 ## Install
 
