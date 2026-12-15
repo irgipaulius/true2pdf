@@ -1,0 +1,19 @@
+# true2pdf demo as a CoGS app: a Worker serves the form, the host prints with Chrome.
+# The host needs `true2pdf` on PATH (npm i -g true2pdf) and a Chrome it can run:
+# `true2pdf install`, or TRUE2PDF_EXECUTABLE=<chrome> in the app's .env.
+name = "true2pdf"
+kind = "split"
+zone = "hyperreader.eu"
+pages_dir = "public"
+page_subdomain = "true2pdf"
+api_subdomain = "true2pdf-api"
+bind_host = "127.0.0.1"
+port = 18791
+tunnel_name = "cogs-true2pdf"
+pages_project = "cogs-true2pdf"
+worker_name = "cogs-true2pdf"
+deploy_mode = "push"
+deploy_branch = "main"
+git_repo = "irgipaulius/true2pdf"
+root_directory = "examples/cogs"
+requires_check = ["true2pdf", "--help"]
