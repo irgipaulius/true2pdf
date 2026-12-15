@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="560" viewBox="0 0 880 560">
+  <rect width="880" height="560" fill="#f6f4ef"/>
+  <text x="32" y="40" fill="#1c1915" font-family="Helvetica, sans-serif" font-size="20" font-weight="700">A plain invoice: true2pdf is slower, and Chrome is the memory</text>
+  <text x="32" y="64" fill="#5c564c" font-family="Helvetica, sans-serif" font-size="13">Median of measured runs. Apple silicon, 15 Dec 2026. One A4 invoice, two lines, one link.</text>
+
+  <text x="32" y="104" fill="#1c1915" font-family="Helvetica, sans-serif" font-size="14" font-weight="700">Time to write the PDF</text>
+
+  <text x="32" y="140" fill="#1c1915" font-family="Helvetica, sans-serif" font-size="13">true2pdf, cold start</text>
+  <rect x="250" y="126" width="460" height="16" fill="#e4dfd6"/>
+  <rect x="250" y="126" width="460" height="16" fill="#1c1915"/>
+  <text x="718" y="139" fill="#1c1915" font-family="Helvetica, sans-serif" font-size="13">219 ms</text>
+
+  <text x="32" y="182" fill="#1c1915" font-family="Helvetica, sans-serif" font-size="13">true2pdf, warm Chrome</text>
+  <rect x="250" y="168" width="460" height="16" fill="#e4dfd6"/>
+  <rect x="250" y="168" width="340" height="16" fill="#1c1915"/>
+  <text x="598" y="181" fill="#1c1915" font-family="Helvetica, sans-serif" font-size="13">162 ms</text>
+
+  <text x="32" y="224" fill="#1c1915" font-family="Helvetica, sans-serif" font-size="13">@react-pdf/renderer</text>
+  <rect x="250" y="210" width="460" height="16" fill="#e4dfd6"/>
+  <rect x="250" y="210" width="4" height="16" fill="#1c1915"/>
+  <text x="262" y="223" fill="#1c1915" font-family="Helvetica, sans-serif" font-size="13">2 ms</text>
+
+  <text x="32" y="266" fill="#1c1915" font-family="Helvetica, sans-serif" font-size="13">jsPDF</text>
+  <rect x="250" y="252" width="460" height="16" fill="#e4dfd6"/>
+  <rect x="250" y="252" width="2" height="16" fill="#1c1915"/>
+  <text x="261" y="265" fill="#1c1915" font-family="Helvetica, sans-serif" font-size="13">1 ms</text>
+
+  <text x="32" y="312" fill="#1c1915" font-family="Helvetica, sans-serif" font-size="14" font-weight="700">Peak memory of the whole process tree</text>
+
+  <text x="32" y="348" fill="#1c1915" font-family="Helvetica, sans-serif" font-size="13">true2pdf + headless Chrome</text>
+  <rect x="250" y="334" width="460" height="16" fill="#e4dfd6"/>
+  <rect x="250" y="334" width="460" height="16" fill="#1c1915"/>
+  <text x="718" y="347" fill="#1c1915" font-family="Helvetica, sans-serif" font-size="13">431 MB</text>
+
+  <text x="32" y="390" fill="#1c1915" font-family="Helvetica, sans-serif" font-size="13">@react-pdf/renderer</text>
+  <rect x="250" y="376" width="460" height="16" fill="#e4dfd6"/>
+  <rect x="250" y="376" width="114" height="16" fill="#1c1915"/>
+  <text x="372" y="389" fill="#1c1915" font-family="Helvetica, sans-serif" font-size="13">107 MB</text>
+
+  <text x="32" y="432" fill="#1c1915" font-family="Helvetica, sans-serif" font-size="13">jsPDF</text>
+  <rect x="250" y="418" width="460" height="16" fill="#e4dfd6"/>
+  <rect x="250" y="418" width="61" height="16" fill="#1c1915"/>
+  <text x="319" y="431" fill="#1c1915" font-family="Helvetica, sans-serif" font-size="13">57 MB</text>
+
+  <text x="32" y="478" fill="#5c564c" font-family="Helvetica, sans-serif" font-size="13">true2pdf requires headless Chrome. The warm bar still includes that browser.</text>
+  <text x="32" y="498" fill="#5c564c" font-family="Helvetica, sans-serif" font-size="13">The shell is about 205 MB on disk, outside node_modules, and it is not optional.</text>
+  <text x="32" y="518" fill="#5c564c" font-family="Helvetica, sans-serif" font-size="13">Cold runs: 415, 219, 216 ms. Warm runs: 162, 176, 128 ms. react-pdf: 3, 2, 2, 2, 4 ms. jsPDF: 1, 1, 1, 0, 1 ms.</text>
+  <text x="32" y="538" fill="#5c564c" font-family="Helvetica, sans-serif" font-size="13">Cold Chrome peak was 423 MB. jsPDF and react-pdf never start a browser. They also cannot print your HTML.</text>
+</svg>

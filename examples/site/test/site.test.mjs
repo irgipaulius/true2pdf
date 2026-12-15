@@ -32,6 +32,7 @@ test("the website is one PDF", { timeout: 90_000 }, async () => {
   assert.match(text, /rm -rf/);
   assert.equal(text.includes("photographed"), false);
   assert.ok(uris.includes("https://github.com/irgipaulius/true2pdf"));
+  assert.ok(uris.includes("https://www.npmjs.com/package/true2pdf"));
   assert.ok(uris.includes("https://example.com/pay/INV-2041"));
   assert.equal(uris.some((uri) => uri.startsWith("javascript:")), false);
   assert.equal(/\/S\s*\/JavaScript/.test(latin), false);

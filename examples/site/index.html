@@ -135,7 +135,7 @@
           <p>Pay at <a href="https://example.com/pay/INV-2041">the payment desk</a>. <a href="javascript:alert(1)">This link is removed.</a></p>
         </div>
       </div>
-      <footer class="foot"><span>This PDF is the website</span><span>Selectable text</span></footer>
+      <footer class="foot"><span>This PDF is the website</span><span><a href="https://www.npmjs.com/package/true2pdf">npm</a> · <a href="https://github.com/irgipaulius/true2pdf">GitHub</a></span></footer>
     </article>
 
     <article class="sheet">
@@ -155,7 +155,7 @@ const pdf = await print({
 });
 await writeFile("invoice.pdf", pdf);</pre>
       <p class="note">On the page, set <code>window.__TRUE2PDF_READY__ = true</code> when the data, fonts, and images are actually there. A process that prints all day calls <code>launch()</code> once and reuses the shell. On one Mac, a warm shell printed an invoice in about 80 ms and held about 300 MB.</p>
-      <footer class="foot"><span>npm install true2pdf</span><span>npx true2pdf install</span></footer>
+      <footer class="foot"><span><a href="https://www.npmjs.com/package/true2pdf">npmjs.com/package/true2pdf</a></span><span><a href="https://github.com/irgipaulius/true2pdf">github.com/irgipaulius/true2pdf</a></span></footer>
     </article>
 
     <article class="sheet">
@@ -201,7 +201,7 @@ await writeFile("invoice.pdf", pdf);</pre>
       <blockquote>exec("rm -rf /")</blockquote>
       <p class="caption">That line was fetched into the HTML as a string. In this file it is a sentence. There is no JavaScript action and no launch action in the PDF.</p>
       <canvas id="spark" width="900" height="100"></canvas>
-      <p class="caption">The source and the install notes live at <a href="https://github.com/irgipaulius/true2pdf">github.com/irgipaulius/true2pdf</a>.</p>
+      <p class="caption">Install it from <a href="https://www.npmjs.com/package/true2pdf">npmjs.com/package/true2pdf</a>. The source is <a href="https://github.com/irgipaulius/true2pdf">github.com/irgipaulius/true2pdf</a>.</p>
       <footer class="foot"><span>Sandbox stays on</span><span>Links are http, https, mailto</span></footer>
     </article>
 
