@@ -1,6 +1,12 @@
 # true2pdf
 
-Print a page you already render. Headless Chrome is the PDF engine. Text stays selectable. Links stay links.
+Programmers hate cache invalidation, naming things, and fucking PDF templates.
+
+I built this because the invoice was already a web page, and I was not about to draw it a second time. Every other templating library makes you learn its custom tags, write that template from scratch, and then it falls short anyway.
+
+true2pdf is large, slow, and inefficient. It is accurate and easy, because headless Chrome prints the real DOM, the same V8 runtime and renderer that already run the page, so your React, Vue, or even jQuery is the template. Text stays selectable. Links stay links.
+
+The invoice is [`fixtures/invoice.html`](https://github.com/irgipaulius/true2pdf/blob/main/fixtures/invoice.html). The file it produced is [`docs/invoice.pdf`](https://github.com/irgipaulius/true2pdf/blob/main/docs/invoice.pdf).
 
 ```ts
 import { writeFile } from "node:fs/promises";

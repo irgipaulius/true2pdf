@@ -5,3 +5,4 @@ out
 *.log
 *.pdf
 !examples/site/public/true2pdf.pdf
+!docs/invoice.pdf

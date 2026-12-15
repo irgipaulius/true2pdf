@@ -1,7 +1,7 @@
 {
   "name": "true2pdf",
-  "version": "0.1.0",
-  "description": "Print a page you already render. Chrome's print is the PDF.",
+  "version": "0.1.1",
+  "description": "Fuck PDF templates. Print the React, Vue, or jQuery page you already have.",
   "type": "module",
   "bin": {
     "true2pdf": "./dist/cli.js"
