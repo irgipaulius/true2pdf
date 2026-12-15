@@ -12,6 +12,8 @@ const types = {
   ".js": "text/javascript; charset=utf-8",
   ".woff2": "font/woff2",
   ".png": "image/png",
+  ".jpg": "image/jpeg",
+  ".jpeg": "image/jpeg",
 };
 
 function start() {
@@ -55,18 +57,6 @@ export async function generate(outFile = path.join(root, "out", "true2pdf.pdf"))
       {
         waitFor: "ready",
         deviceScaleFactor: 2,
-        prepare: async (page) => {
-          const cover = await page.$("#poster");
-          if (!cover) throw new Error("the cover poster is missing");
-          const shot = await cover.screenshot({ type: "png" });
-          await page.$eval(
-            "#selfie",
-            (img, b64) => {
-              img.src = `data:image/png;base64,${b64}`;
-            },
-            Buffer.from(shot).toString("base64"),
-          );
-        },
       },
     );
     await mkdir(path.dirname(outFile), { recursive: true });

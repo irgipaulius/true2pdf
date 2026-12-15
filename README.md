@@ -4,6 +4,8 @@ Print a page you already render. Chrome’s print is the PDF engine. true2pdf is
 
 The template is your HTML. React, a static file, PHP, Rails, Spring: if it shows up in a browser, pass the URL. Text stays selectable. Links stay links. Page breaks are CSS.
 
+true2pdf runs in Node. `print()` starts a headless Chrome beside your server or script and returns the PDF bytes. A page in the browser cannot import this package. A route handler, a script, or any other Node process can. The browser’s job is to display the file that comes back.
+
 ```ts
 import { writeFile } from "node:fs/promises";
 import { print } from "true2pdf";
@@ -38,7 +40,7 @@ npx true2pdf install --chrome
 await print({ url }, { browser: "chrome" });
 ```
 
-Node 20 or newer.
+Node 20 or newer. The first release is `0.1.0`. `npm publish` runs the tests before it packs.
 
 ## Keep a browser open
 
@@ -140,7 +142,7 @@ Untrusted HTML is code running inside the browser sandbox, and any URL that page
 
 ## The website is a PDF
 
-[`examples/site`](examples/site) is a second project. It installs this package with `file:../..`, serves a five-page brochure, and uses `prepare` to screenshot the cover and place that picture on the last page.
+[`examples/site`](examples/site) is a second project. It installs this package with `file:../..` and serves a four-page brochure. The PDF is that HTML, printed.
 
 ```bash
 cd examples/site

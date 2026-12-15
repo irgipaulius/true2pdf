@@ -23,6 +23,7 @@
   "scripts": {
     "build": "tsc -p tsconfig.json",
     "prepare": "tsc -p tsconfig.json",
+    "prepublishOnly": "npm test",
     "test": "tsc -p tsconfig.json && node --test --test-concurrency=1 test/*.test.mjs"
   },
   "repository": {
@@ -37,6 +38,16 @@
     "react"
   ],
   "license": "MIT",
+  "author": "irgipaulius",
+  "homepage": "https://github.com/irgipaulius/true2pdf#readme",
+  "bugs": {
+    "url": "https://github.com/irgipaulius/true2pdf/issues"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
   "dependencies": {
     "@puppeteer/browsers": "^3.3.0",
     "puppeteer-core": "^25.19.0"

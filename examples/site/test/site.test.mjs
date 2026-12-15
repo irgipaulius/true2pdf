@@ -23,17 +23,16 @@ test("the website is one PDF", { timeout: 90_000 }, async () => {
     match[1].replace(/\\([()])/g, "$1"),
   );
 
-  assert.equal(pages, 5);
+  assert.equal(pages, 4);
   assert.match(text, /The page is the template/);
   assert.match(text, /npx true2pdf install/);
   assert.match(text, /waitFor: "ready"/);
   assert.match(text, /break-after: page/);
   assert.match(text, /Opening the file does not run it/);
   assert.match(text, /rm -rf/);
-  assert.match(text, /photographed/);
+  assert.equal(text.includes("photographed"), false);
   assert.ok(uris.includes("https://github.com/irgipaulius/true2pdf"));
   assert.ok(uris.includes("https://example.com/pay/INV-2041"));
   assert.equal(uris.some((uri) => uri.startsWith("javascript:")), false);
   assert.equal(/\/S\s*\/JavaScript/.test(latin), false);
-  assert.ok(bytes.length > 50_000, "the cover screenshot should be embedded");
 });
