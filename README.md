@@ -1,28 +1,32 @@
 # true2pdf
 
-Programmers hate cache invalidation, naming things, and fucking PDF templates.
+> Programmers hate cache invalidation, naming things, and fucking PDF templates.
 
-Open Chrome. File → Print → Save as PDF. true2pdf does that for you, on the React, Vue, or jQuery page you already have.
+Open Chrome. File → Print → Save as PDF. true2pdf does that for you with puppeteer.
 
-I built this because the invoice was already a web page, and I was not about to draw it a second time. Every other templating library makes you learn its custom tags, write that template from scratch, and then it falls short anyway.
+I built this because the invoice was already a web page, and I was not about to draw it a second time. Every other templating library makes you learn its custom tags, write that template from scratch, and then it falls short in some way anyway.
 
-true2pdf is large, slow, and inefficient. It is accurate and easy, because headless Chrome prints the real DOM, the same V8 runtime and renderer that already run the page, so your React, Vue, or even jQuery is the template. Text stays selectable. Links stay links.
+true2pdf is large, slow, and inefficient, but it is accurate and effortless, because headless Chrome prints the real DOM, the same V8 runtime and renderer that already run the page, so your React, Vue, or even jQuery is the template. Text stays selectable. Links stay links.
 
-The invoice is [`fixtures/invoice.html`](https://github.com/irgipaulius/true2pdf/blob/main/fixtures/invoice.html). The file it produced is [`docs/invoice.pdf`](https://github.com/irgipaulius/true2pdf/blob/main/docs/invoice.pdf).
+## Examples
+
+Example invoice is [`fixtures/invoice.html`](https://github.com/irgipaulius/true2pdf/blob/main/fixtures/invoice.html). The file it produced is [`docs/invoice.pdf`](https://github.com/irgipaulius/true2pdf/blob/main/docs/invoice.pdf).
 
 Node only. A route or a script prints. The visitor’s browser displays the file that comes back.
+
+Demo website: [true2pdf.hyperreader.eu](https://true2pdf.hyperreader.eu)
 
 | Fancy CSS! | A map, fetched, then printed! | Text is selectable! |
 |---|---|---|
 | ![Cover with a dark gradient, a big headline, and route stats](https://github.com/irgipaulius/true2pdf/raw/main/docs/cover.png) | ![Driving map with the route drawn on fetched tiles](https://github.com/irgipaulius/true2pdf/raw/main/docs/map.png) | ![Copper three.js knot with a caption you can select](https://github.com/irgipaulius/true2pdf/raw/main/docs/knot.png) |
 
-A page break is `break-before: page`. For a book with footnotes and running heads, use Paged.js.
+A page break is `break-before: page`.
 
 ## Install
 
 Node 20+. Chrome is a separate download, about 205 MB, cached in `~/.cache/puppeteer`. It does not come with `npm install`.
 
-Run it once against a dev server, without adding the package:
+If you want to run it just once:
 
 ```bash
 npx true2pdf install
@@ -162,8 +166,6 @@ npx true2pdf print http://127.0.0.1:3000/invoice -o invoice.pdf \
 Page script runs in the print browser, then it is gone. It is not a PDF action. `javascript:`, `file:`, and `data:` links are stripped unless you pass `--keep-unsafe-links`. The sandbox stays on.
 
 ## Speed and memory
-
-A plain invoice on this Mac, 15 Dec 2026. true2pdf needs headless Chrome, so it is slower and uses more RAM. jsPDF and react-pdf never open your page.
 
 ![Time: true2pdf cold 219 ms, warm 162 ms, react-pdf 2 ms, jsPDF 1 ms. Memory: true2pdf 431 MB, react-pdf 107 MB, jsPDF 57 MB.](https://github.com/irgipaulius/true2pdf/raw/main/docs/invoice-bench.png)
 
