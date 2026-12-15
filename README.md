@@ -2,24 +2,15 @@
 
 Programmers hate cache invalidation, naming things, and fucking PDF templates.
 
+Open Chrome. File → Print → Save as PDF. true2pdf does that for you, on the React, Vue, or jQuery page you already have.
+
 I built this because the invoice was already a web page, and I was not about to draw it a second time. Every other templating library makes you learn its custom tags, write that template from scratch, and then it falls short anyway.
 
 true2pdf is large, slow, and inefficient. It is accurate and easy, because headless Chrome prints the real DOM, the same V8 runtime and renderer that already run the page, so your React, Vue, or even jQuery is the template. Text stays selectable. Links stay links.
 
 The invoice is [`fixtures/invoice.html`](https://github.com/irgipaulius/true2pdf/blob/main/fixtures/invoice.html). The file it produced is [`docs/invoice.pdf`](https://github.com/irgipaulius/true2pdf/blob/main/docs/invoice.pdf).
 
-```ts
-import { writeFile } from "node:fs/promises";
-import { print } from "true2pdf";
-
-const pdf = await print({
-  url: "http://127.0.0.1:3000/invoice/2041",
-  waitFor: "ready",
-});
-await writeFile("invoice.pdf", pdf);
-```
-
-Set `window.__TRUE2PDF_READY__ = true` when the page has actually painted. Node only: a route or a script calls `print()`, and the visitor’s browser just displays the file.
+Node only. A route or a script prints. The visitor’s browser displays the file that comes back.
 
 | Cover | Map | three.js knot |
 |---|---|---|
@@ -39,21 +30,96 @@ Paged.js is the one to use for books with footnotes and running heads. A page br
 
 ## Install
 
-Chrome is a separate download, about 205 MB, cached in `~/.cache/puppeteer`. It is required.
+Node 20+. Chrome is a separate download, about 205 MB, cached in `~/.cache/puppeteer`. It does not come with `npm install`.
+
+Run it once against a dev server, without adding the package:
+
+```bash
+npx true2pdf install
+npx true2pdf print http://127.0.0.1:3000/invoice -o invoice.pdf --ready
+```
+
+`--ready` waits until the page sets `window.__TRUE2PDF_READY__ = true`. That is the flag for React, Vue, or anything that paints after the empty document loads. `npx true2pdf --help` lists every flag.
+
+Or install it and keep the browser open in your own process:
 
 ```bash
 npm install true2pdf
 npx true2pdf install
 ```
 
-Node 20+. Full Chrome for Testing: `npx true2pdf install --chrome`, then `{ browser: "chrome" }`.
+Full Chrome for Testing, for a page that is already heavy: `npx true2pdf install --chrome`.
 
-Hold one browser open when you print all day. Two jobs run at a time.
+## JavaScript
+
+`print()` launches Chrome, prints, and closes it. Pass exactly one of `url`, `html`, or `file`.
+
+```ts
+import { writeFile } from "node:fs/promises";
+import { print } from "true2pdf";
+
+const pdf = await print(
+  { url: "http://127.0.0.1:3000/invoice/2041" },
+  { waitFor: "ready" },
+);
+await writeFile("invoice.pdf", pdf);
+```
+
+`html` is a string of markup. `file` is a path. The descriptions below are the same text your editor shows on each option.
+
+```ts
+interface PrintOptions {
+  /** "load" | "ready" | { selector, timeout }. Default "load". */
+  waitFor?: "load" | "ready" | { selector: string; timeout?: number };
+  /** "A4", "Letter", "Legal", "A3", … Default "A4". @page { size } wins unless preferCSSPageSize is false. */
+  format?: string;
+  /** Rotate the paper. Default false. */
+  landscape?: boolean;
+  /** PDF scale. 1 is 100%. Default 1. */
+  scale?: number;
+  /** Pages to keep, such as "1-3". Default: all. */
+  pageRanges?: string;
+  /** HTML for the top of every page. Turns the header and footer on. */
+  headerTemplate?: string;
+  /** HTML for the bottom of every page. Leave margin.bottom or Chrome clips it. */
+  footerTemplate?: string;
+  /** Default false. */
+  displayHeaderFooter?: boolean;
+  /** Paint backgrounds. Default true. */
+  printBackground?: boolean;
+  /** @page { size } wins over format. Default true. */
+  preferCSSPageSize?: boolean;
+  /** Default 0. A number is inches. */
+  margin?: { top?: string | number; right?: string | number; bottom?: string | number; left?: string | number };
+  /** "print" | "screen". Default "print". */
+  media?: "print" | "screen";
+  /** "shell" | "chrome". Default "shell". */
+  browser?: "shell" | "chrome";
+  /** A Chrome binary you already have. */
+  executablePath?: string;
+  /** Sharper canvas and images. Text stays vectors. Default 1. */
+  deviceScaleFactor?: number;
+  /** Drop hrefs that are not http, https, or mailto. Default true. */
+  stripUnsafeLinks?: boolean;
+  /** Milliseconds for navigation and waitFor. Default 30000. */
+  timeout?: number;
+  /** After layout, before the PDF. JavaScript only. The CLI cannot pass a function. */
+  prepare?: (page: Page) => Promise<void>;
+}
+```
+
+A process that prints all day should hold one browser. Two pages print at a time.
 
 ```ts
 import { launch } from "true2pdf";
 
-const browser = await launch();
+const browser = await launch({
+  browser: "shell",
+  executablePath: undefined, // a binary you already have
+  wsEndpoint: undefined,     // a Chrome that is already running; close() does not shut it down
+  cacheDir: undefined,       // default ~/.cache/puppeteer
+  concurrency: 2,
+});
 try {
   await browser.print({ url: "http://127.0.0.1:3000/invoice/1" });
   await browser.print({ url: "http://127.0.0.1:3000/invoice/2" });
@@ -62,25 +128,48 @@ try {
 }
 ```
 
-`print` takes exactly one of `url`, `html`, or `file`.
+## CLI
 
-| Option | Default | |
-|---|---|---|
-| `waitFor` | `"load"` | `"ready"`, or `{ selector, timeout }` |
-| `format` | `"A4"` | `@page { size }` wins (`preferCSSPageSize`) |
-| `printBackground` | `true` | |
-| `media` | `"print"` | |
-| `browser` | `"shell"` | `"chrome"` for full Chrome |
-| `deviceScaleFactor` | `1` | |
-| `stripUnsafeLinks` | `true` | keeps `http`, `https`, `mailto` |
-| `timeout` | `30000` | |
-| `wsEndpoint` / `executablePath` | | a Chrome you already run, or a binary you already have |
+Same options, as flags. `prepare()` has no flag.
 
 ```bash
-npx true2pdf print http://127.0.0.1:3000/invoice -o invoice.pdf --ready
+npx true2pdf install [--chrome] [--cache <dir>]
+npx true2pdf print <url-or-file> -o invoice.pdf [flags]
+npx true2pdf print --html ./invoice.html -o invoice.pdf --ready
 ```
 
-Page script runs in the print browser, then it is gone. It is not a PDF action. `javascript:`, `file:`, and `data:` links are stripped. The sandbox stays on.
+```bash
+npx true2pdf print http://127.0.0.1:3000/invoice -o invoice.pdf \
+  --ready \
+  --format A4 \
+  --margin 0,0,12mm,0 \
+  --footer '<div style="font-size:8px;width:100%;text-align:center;"><span class="pageNumber"></span> / <span class="totalPages"></span></div>'
+```
+
+| Flag | `print()` option |
+|---|---|
+| `--ready` | `waitFor: "ready"` |
+| `--selector <css>` | `waitFor: { selector }` |
+| `--chrome` | `browser: "chrome"` |
+| `--format <paper>` | `format` |
+| `--landscape` | `landscape: true` |
+| `--scale <number>` | `scale` |
+| `--page-ranges <ranges>` | `pageRanges` |
+| `--header <html>` / `--footer <html>` | `headerTemplate` / `footerTemplate` |
+| `--margin <box>` | `margin`. `12mm`, or `top,right,bottom,left` |
+| `--media print\|screen` | `media` |
+| `--device-scale-factor <n>` | `deviceScaleFactor` |
+| `--timeout <ms>` | `timeout` |
+| `--no-background` | `printBackground: false` |
+| `--no-css-page-size` | `preferCSSPageSize: false` |
+| `--keep-unsafe-links` | `stripUnsafeLinks: false` |
+| `--executable <path>` | `executablePath` |
+| `--ws <endpoint>` | `launch({ wsEndpoint })` |
+| `--cache <dir>` | `launch({ cacheDir })` |
+
+`--html` is a file path. A string of HTML is `print({ html })` in JavaScript.
+
+Page script runs in the print browser, then it is gone. It is not a PDF action. `javascript:`, `file:`, and `data:` links are stripped unless you pass `--keep-unsafe-links`. The sandbox stays on.
 
 ## Speed and memory
 
